@@ -1,0 +1,105 @@
+<%- include('layout', { body: ` <div class="dashboard-cards">
+    <div class="card stat-card">
+        <div class="stat-icon products-icon">🛍️</div>
+        <div class="stat-details">
+            <h3>Total Products</h3>
+            <p class="stat-value">${totalProducts}</p>
+        </div>
+    </div>
+
+    <div class="card stat-card">
+        <div class="stat-icon orders-icon">📝</div>
+        <div class="stat-details">
+            <h3>Total Orders</h3>
+            <p class="stat-value">${totalOrders}</p>
+        </div>
+    </div>
+
+    <div class="card stat-card">
+        <div class="stat-icon revenue-icon">💰</div>
+        <div class="stat-details">
+            <h3>Total Revenue</h3>
+            <p class="stat-value">$${parseFloat(totalRevenue).toFixed(2)}</p>
+        </div>
+    </div>
+    </div>
+
+    <!-- Analytics Section -->
+    <div class="dashboard-cards" style="grid-template-columns: 1fr 1fr;">
+
+        <!-- Most Sold Product -->
+        <div class="card">
+            <div class="card-header">
+                <h2>🏆 Top Selling Product</h2>
+            </div>
+            <div class="card-body" style="padding: 24px; text-align: center;">
+                ${mostSoldProduct ? `
+                <div style="font-size: 48px; margin-bottom: 16px;">🥇</div>
+                <h3 style="font-size: 20px; margin-bottom: 8px;">${mostSoldProduct.name}</h3>
+                <p class="text-gray" style="font-size: 16px;"><strong>${mostSoldProduct.total_sold}</strong> units sold
+                </p>
+                ` : '<p class="text-gray">No sales data available yet.</p>'}
+            </div>
+        </div>
+
+        <!-- Low Stock Alerts -->
+        <div class="card">
+            <div class="card-header" style="background-color: #FEF2F2; color: #991B1B;">
+                <h2>⚠️ Low Stock Alerts</h2>
+            </div>
+            <div class="card-body" style="padding: 0;">
+                ${lowStockProducts.length > 0 ? `
+                <ul style="list-style: none; margin: 0; padding: 0;">
+                    ${lowStockProducts.map(p => `
+                    <li
+                        style="padding: 16px 24px; border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center;">
+                        <strong>${p.name}</strong>
+                        <span class="badge ${p.stock === 0 ? 'badge-danger' : 'badge-warning'}">${p.stock} left</span>
+                    </li>
+                    `).join('')}
+                </ul>
+                ` : '<div style="padding: 24px; text-align: center;" class="text-gray">All products are well stocked!
+                </div>'}
+            </div>
+        </div>
+    </div>
+
+    <!-- Monthly Revenue Table/List -->
+    <div class="card">
+        <div class="card-header">
+            <h2>📈 Revenue by Month (Current Year)</h2>
+        </div>
+        <div class="card-body" style="padding: 24px;">
+            ${revenueByMonth && revenueByMonth.length > 0 ? `
+            <div style="display: flex; gap: 16px; flex-wrap: wrap;">
+                ${revenueByMonth.map(m => {
+                const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+                return `
+                <div
+                    style="background: var(--bg-color); padding: 16px; border-radius: var(--radius-md); flex: 1; min-width: 120px; text-align: center;">
+                    <div style="color: var(--text-gray); font-size: 12px; text-transform: uppercase;">
+                        ${monthNames[m.month - 1]}</div>
+                    <div style="font-size: 18px; font-weight: 600; margin-top: 4px; color: var(--secondary-color);">
+                        $${parseFloat(m.revenue).toFixed(2)}
+                    </div>
+                </div>
+                `;
+                }).join('')}
+            </div>
+            ` : '<p class="text-gray">No revenue data for this year.</p>'}
+        </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="card recent-activity">
+        <div class="card-header">
+            <h2>Quick Actions</h2>
+        </div>
+        <div class="action-buttons-group">
+            <a href="/products/add" class="btn btn-primary">+ Add New Product</a>
+            <a href="/orders/create" class="btn btn-secondary">+ Create New Order</a>
+            <a href="/audit" class="btn btn-outline">🛡️ View Audit Logs</a>
+        </div>
+    </div>
+    `
+    }) %>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %> | Smart Order Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  
+  <div class="layout-container">
+    <aside class="sidebar">
+      <div class="logo">
+        <div class="logo-icon">📦</div>
+        <h2>SmartOMS</h2>
+      </div>
+      <nav class="nav-menu">
+        <a href="/" class="nav-link <%= title === 'Dashboard' ? 'active' : '' %>">
+          <span class="icon">📊</span> Dashboard
+        </a>
+        <a href="/products" class="nav-link <%= title.includes('Product') ? 'active' : '' %>">
+          <span class="icon">🛍️</span> Products
+        </a>
+        <a href="/orders" class="nav-link <%= title.includes('Order') ? 'active' : '' %>">
+          <span class="icon">📝</span> Orders
+        </a>
+      </nav>
+      <div class="sidebar-footer">
+        <p>Admin Profile</p>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="page-title">
+          <h1><%= title %></h1>
+        </div>
+        <div class="user-info">
+          <div class="avatar">A</div>
+        </div>
+      </header>
+
+      <div class="content-body">
+        <% if (typeof error !== 'undefined' && error) { %>
+          <div class="alert error">
+            <p><%= error %></p>
+          </div>
+        <% } %>
+
+        <%- body %>
+      </div>
+    </main>
+  </div>
+
+</body>
+</html>

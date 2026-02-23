@@ -1,0 +1,64 @@
+<%- include('layout', { body: ` <div class="card page-card">
+    <div class="card-header flex-between">
+        <h2>System Audit Logs</h2>
+        <span class="badge badge-warning">🛡️ Enterprise Logging</span>
+    </div>
+
+    <div class="table-responsive">
+        <table class="data-table" style="font-size: 13px;">
+            <thead style="background-color: #111827; color: #F9FAFB;">
+                <tr>
+                    <th>Log ID</th>
+                    <th>Action</th>
+                    <th>Entity</th>
+                    <th>Entity ID</th>
+                    <th>Details</th>
+                    <th>Timestamp</th>
+                </tr>
+            </thead>
+            <tbody>
+                ${logs.length > 0 ? logs.map(log => `
+                <tr>
+                    <td style="color: var(--text-gray);">#${log.id}</td>
+                    <td>
+                        <span style="font-family: monospace; font-weight: 600; color: ${
+                    log.action.includes('CREATED') ? 'var(--secondary-color)' : 
+                    log.action.includes('DELETED') ? 'var(--danger-color)' : 
+                    'var(--primary-color)'
+                  };">
+                            ${log.action}
+                        </span>
+                    </td>
+                    <td><strong>${log.entity_type}</strong></td>
+                    <td>${log.entity_id}</td>
+                    <td>${log.details || '-'}</td>
+                    <td style="color: var(--text-gray);">${new Date(log.createdAt).toLocaleString()}</td>
+                </tr>
+                `).join('') : `
+                <tr>
+                    <td colspan="6" class="text-center" style="padding: 32px;">No audit logs recorded yet.</td>
+                </tr>
+                `}
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Pagination -->
+    ${totalPages > 1 ? `
+    <div class="pagination-container"
+        style="padding: 16px 24px; border-top: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center;">
+        <div class="text-sm text-gray">Page ${currentPage} of ${totalPages}</div>
+        <div class="pagination-buttons" style="display: flex; gap: 8px;">
+            ${currentPage > 1 ? `
+            <a href="/audit?page=${currentPage - 1}" class="btn btn-sm btn-outline">Prev</a>
+            ` : '<button class="btn btn-sm btn-outline" disabled style="opacity: 0.5;">Prev</button>'}
+
+            ${currentPage < totalPages ? ` <a href="/audit?page=${currentPage + 1}" class="btn btn-sm btn-outline">
+                Next</a>
+                ` : '<button class="btn btn-sm btn-outline" disabled style="opacity: 0.5;">Next</button>'}
+        </div>
+    </div>
+    ` : ''}
+    </div>
+    `
+    }) %>
